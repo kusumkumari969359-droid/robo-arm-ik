@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Robo-Arm Inverse Kinematics Visualizer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <h1>🦾 Robo-Arm IK Visualizer</h1>
+      <div class="mode-toggle">
+        <button id="manualModeBtn" class="mode-btn active">Manual (FK)</button>
+        <button id="targetModeBtn" class="mode-btn">Click Target (IK)</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="canvas-card">
+        <canvas id="armCanvas" width="520" height="420"></canvas>
+        <p id="hint" class="hint">Drag the sliders to move the arm.</p>
+      </div>
+
+      <div class="side-panel">
+        <section class="card">
+          <h2>Manual Control</h2>
+          <label class="range-label">Shoulder angle
+            <input type="range" id="theta1" min="-180" max="180" value="30" />
+            <span id="theta1Val">30°</span>
+          </label>
+          <label class="range-label">Elbow angle
+            <input type="range" id="theta2" min="-180" max="180" value="-60" />
+            <span id="theta2Val">-60°</span>
+          </label>
+          <label class="switch-row">
+            <input type="checkbox" id="elbowUpToggle" checked />
+            Elbow-up solution (in Target mode)
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Arm Config</h2>
+          <label class="range-label">Link 1 length
+            <input type="range" id="link1" min="40" max="180" value="100" />
+            <span id="link1Val">100</span>
+          </label>
+          <label class="range-label">Link 2 length
+            <input type="range" id="link2" min="40" max="180" value="80" />
+            <span id="link2Val">80</span>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Status</h2>
+          <div class="status-row"><span>End effector</span><strong id="endPos">(0, 0)</strong></div>
+          <div class="status-row"><span>Shoulder θ1</span><strong id="theta1Deg">0°</strong></div>
+          <div class="status-row"><span>Elbow θ2</span><strong id="theta2Deg">0°</strong></div>
+          <div class="status-row"><span>Target reachable</span><strong id="reachStatus">--</strong></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="ik_math.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

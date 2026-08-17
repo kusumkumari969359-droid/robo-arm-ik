@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1c2340, #05060f);
+  color: #eef1ff;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.topbar h1 { margin: 0; font-size: 22px; }
+
+.mode-toggle { display: flex; gap: 6px; background: rgba(255,255,255,0.06); padding: 4px; border-radius: 12px; }
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: #aab2d5;
+  padding: 8px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mode-btn.active { background: linear-gradient(135deg, #6a8dff, #a06bff); color: #fff; }
+
+.content { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+
+.canvas-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+#armCanvas { width: 100%; max-width: 520px; height: auto; background: #05060f; border-radius: 12px; touch-action: none; cursor: crosshair; }
+.hint { margin: 10px 0 0; font-size: 12px; color: rgba(255,255,255,0.5); }
+
+.side-panel { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.card h2 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.6); }
+
+.range-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 12px;
+}
+.range-label:last-child { margin-bottom: 0; }
+input[type="range"] { width: 100%; accent-color: #6a8dff; }
+
+.switch-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.7); }
+
+.status-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.status-row:last-child { border-bottom: none; }
+.status-row strong { color: #fff; }
+
+@media (max-width: 760px) {
+  .content { grid-template-columns: 1fr; }
+}
